@@ -19,3 +19,20 @@ MonoBehaviour:
   damageMultiplier: 1
   keyHint: A
   description: A basic strike.
+  effectFrames:
+  - {fileID: -214075068, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: -1124090570, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: -343672027, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 1206878357, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 1671651460, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: -120058386, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  impactFrames:
+  - {fileID: 2143150076, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 235694562, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 1906942142, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: -1887931464, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: -1619205191, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: -799888182, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  effectOnUser: 0
+  effectScale: 0.9
+  effectFps: 16

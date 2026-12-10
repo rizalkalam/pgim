@@ -21,6 +21,7 @@ Format entri:
   - `BattleUI`: tombol dari `SkillData`, teks AP dan 3 gem, hint `[A] 1 AP`, tombol End Turn dan tombol hasil terpisah, nama level dari `LevelData`.
   - `BattleInput`: pintasan A, S, D, Enter/Space.
   - Rapikan untuk presentasi: teks Turn kini menghitung giliran player (`BattleManager.TurnNumber`, event `OnTurnChanged`). Background Battle diperbesar (skala 1,3) dan warna kamera disamakan dengan tepi bawah gambar, jadi tidak ada pinggiran biru. Background MainMenu tidak lagi terbalik (flipX dimatikan) dan pas 16:9.
+  - Efek skill dari Figma: sprite sheet diiris 24 frame, `BattleEffects` memutar efek Attack (sabit + ledakan merah), Skills (ledakan emas), Defend (ankh turquoise), lihat D-112. Diuji lewat screenshot Play Mode, efek hilang sendiri setelah selesai.
   - Diuji di Play Mode: 3x Attack menghabiskan AP lalu giliran musuh otomatis, Skills 2 AP, Skills ditolak saat AP 1, End Turn dini, AP terisi lagi, kartu Vitality (Max HP 120 menjadi 140), menang (VICTORY dan tombol Main Menu). Konsol 0 error dan 0 warning. Screenshot Game view dicek: layout terbaca.
 - **File:** `Assets/_Project/Scripts/Data/*`, `Assets/_Project/Scripts/Battle/*`, `Assets/_Project/ScriptableObjects/**`, `Assets/_Project/Scenes/Battle.unity`, `docs/*`, `CLAUDE.md`.
 - **Belum / lanjut:**

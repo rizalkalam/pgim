@@ -53,6 +53,8 @@ public class BattleManager : MonoBehaviour
     public event Action<int, int> OnAPChanged;
     public event Action<int> OnTurnChanged;
     public event Action<string> OnLog;
+    // Raised after an action is resolved: actor, target, skill used (never null), type.
+    public event Action<UnitController, UnitController, SkillData, SkillType> OnActionPerformed;
 
     void Awake()
     {
@@ -164,6 +166,9 @@ public class BattleManager : MonoBehaviour
             actor.Defend();
             Log($"{prefix}{who} defends.");
         }
+        // Enemies pass no SkillData, so fall back to the basic skill of that type.
+        var used = skill != null ? skill : (type == SkillType.Attack ? attackSkill : defendSkill);
+        OnActionPerformed?.Invoke(actor, target, used, type);
         yield return new WaitForSeconds(actionDelay);
     }
 

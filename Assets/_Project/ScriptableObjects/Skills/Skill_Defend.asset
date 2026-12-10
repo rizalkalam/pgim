@@ -19,3 +19,14 @@ MonoBehaviour:
   damageMultiplier: 0
   keyHint: S
   description: Double your defense until your next turn.
+  effectFrames:
+  - {fileID: 1581217371, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 1074826245, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 152080699, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: -858762951, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 1942655478, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 1929164761, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  impactFrames: []
+  effectOnUser: 1
+  effectScale: 1.1
+  effectFps: 12

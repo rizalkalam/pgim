@@ -19,3 +19,14 @@ MonoBehaviour:
   damageMultiplier: 1.8
   keyHint: D
   description: 'PLACEHOLDER: a heavy strike. Real skills are added in a later stage.'
+  effectFrames:
+  - {fileID: -1801310809, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 816513983, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 1381658035, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 1208529829, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: -216264037, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 1378888876, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  impactFrames: []
+  effectOnUser: 0
+  effectScale: 1.1
+  effectFps: 12

@@ -18,4 +18,14 @@ public class SkillData : ScriptableObject
     [Tooltip("Keyboard hint shown in the UI, e.g. A, S, D")]
     public string keyHint = "A";
     [TextArea] public string description;
+
+    [Header("Effect")]
+    [Tooltip("Frames played when the skill is used (one sprite sheet row).")]
+    public Sprite[] effectFrames;
+    [Tooltip("Optional second effect played shortly after, e.g. a hit burst.")]
+    public Sprite[] impactFrames;
+    [Tooltip("True: effect appears on the user (e.g. Defend). False: on the target.")]
+    public bool effectOnUser;
+    [Min(0.1f)] public float effectScale = 1f;
+    [Min(1f)] public float effectFps = 14f;
 }
