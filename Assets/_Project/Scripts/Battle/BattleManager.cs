@@ -1,42 +1,95 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 // Battle state machine. Holds no UI references: the UI listens to the events below.
+// Player turn: the player has Action Points (AP) and may use several skills until AP runs out
+// or the turn is ended manually. Enemy turn: one action.
 public class BattleManager : MonoBehaviour
 {
+    [Header("Units")]
     [SerializeField] private UnitController player;
     [SerializeField] private UnitController enemy;
     [SerializeField] private EnemyAI enemyAI;
+
+    [Header("Data")]
+    [SerializeField] private LevelData level;
+    [SerializeField] private PlayerData playerData;
+    [SerializeField] private SkillData attackSkill;
+    [SerializeField] private SkillData defendSkill;
+    [SerializeField] private SkillData specialSkill;
+    [Tooltip("Cards applied at the start of the battle (used for testing until the card pick screen exists).")]
+    [SerializeField] private List<StatCard> startingCards = new List<StatCard>();
+
+    [Header("Timing")]
     [SerializeField] private float startDelay = 1f;
     [SerializeField] private float actionDelay = 1f;
 
-    private BattleAction? pendingAction;
+    private SkillData pendingSkill;
+    private bool endTurnRequested;
+    private bool busy = true;
 
     public BattleState State { get; private set; }
     public UnitController Player => player;
     public UnitController Enemy => enemy;
+    public LevelData Level => level;
+    public SkillData AttackSkill => attackSkill;
+    public SkillData DefendSkill => defendSkill;
+    public SkillData SpecialSkill => specialSkill;
 
-    // True only while the player may pick an action (action buttons are enabled by this).
-    public bool CanPlayerAct => State == BattleState.PlayerTurn && !pendingAction.HasValue;
+    // Counts player turns, starting at 1 on the first player turn.
+    public int TurnNumber { get; private set; }
+
+    public int CurrentAP { get; private set; }
+    public int MaxAP => playerData != null ? playerData.maxAP : 3;
+
+    // True only while the player may pick an action (buttons are enabled by this).
+    public bool CanPlayerAct => State == BattleState.PlayerTurn && !busy;
+    public bool CanAfford(SkillData skill) => skill != null && skill.apCost <= CurrentAP;
 
     public event Action<BattleState> OnStateChanged;
     public event Action<bool> OnPlayerInputChanged;
+    public event Action<int, int> OnAPChanged;
+    public event Action<int> OnTurnChanged;
     public event Action<string> OnLog;
+    // Raised after an action is resolved: actor, target, skill used (never null), type.
+    public event Action<UnitController, UnitController, SkillData, SkillType> OnActionPerformed;
+
+    void Awake()
+    {
+        // Stats come from data, not from values typed into the scene.
+        if (playerData != null)
+            player.ApplyStats(playerData.displayName, playerData.maxHP, playerData.baseDamage, playerData.defense);
+        foreach (var card in startingCards) player.ApplyCard(card);
+
+        if (level != null && level.enemy != null)
+        {
+            var e = level.enemy;
+            enemy.ApplyStats(e.displayName, e.maxHP, e.baseDamage, e.defense);
+            enemyAI.Configure(e);
+        }
+    }
 
     void Start()
     {
         StartCoroutine(Run());
     }
 
-    // Called by UI buttons. Ignored unless it is the player's turn.
-    public void PlayerAttack() => TryQueuePlayerAction(BattleAction.Attack);
-    public void PlayerDefend() => TryQueuePlayerAction(BattleAction.Defend);
+    // Called by UI buttons / keyboard. Ignored unless it is the player's turn and AP is enough.
+    public void PlayerUseSkill(SkillData skill)
+    {
+        if (!CanPlayerAct || !CanAfford(skill)) return;
+        pendingSkill = skill;
+        busy = true;
+        OnPlayerInputChanged?.Invoke(false);
+    }
 
-    private void TryQueuePlayerAction(BattleAction action)
+    public void PlayerEndTurn()
     {
         if (!CanPlayerAct) return;
-        pendingAction = action;
+        endTurnRequested = true;
+        busy = true;
         OnPlayerInputChanged?.Invoke(false);
     }
 
@@ -49,27 +102,45 @@ public class BattleManager : MonoBehaviour
 
         while (true)
         {
-            // Player turn
+            // Player turn: spend AP on as many skills as wanted
             player.ResetTurnStatus();
-            pendingAction = null;
+            TurnNumber++;
+            OnTurnChanged?.Invoke(TurnNumber);
+            SetAP(MaxAP);
             SetState(BattleState.PlayerTurn);
-            OnPlayerInputChanged?.Invoke(true);
-            yield return new WaitUntil(() => pendingAction.HasValue);
 
-            yield return Perform(player, enemy, pendingAction.Value);
-            if (enemy.IsDead())
+            while (true)
             {
-                Log($"{NameOf(enemy)} is defeated!");
-                SetState(BattleState.Won);
-                yield break;
-            }
+                pendingSkill = null;
+                endTurnRequested = false;
+                busy = false;
+                OnPlayerInputChanged?.Invoke(true);
+                yield return new WaitUntil(() => pendingSkill != null || endTurnRequested);
 
-            // Enemy turn
+                if (endTurnRequested)
+                {
+                    Log($"{NameOf(player)} ends the turn.");
+                    break;
+                }
+
+                SetAP(CurrentAP - pendingSkill.apCost);
+                yield return Perform(player, enemy, pendingSkill.type, pendingSkill.damageMultiplier, pendingSkill);
+                if (enemy.IsDead())
+                {
+                    Log($"{NameOf(enemy)} is defeated!");
+                    SetState(BattleState.Won);
+                    yield break;
+                }
+                if (CurrentAP <= 0) break;
+            }
+            OnPlayerInputChanged?.Invoke(false);
+
+            // Enemy turn: one action
             enemy.ResetTurnStatus();
             SetState(BattleState.EnemyTurn);
             yield return new WaitForSeconds(actionDelay);
 
-            yield return Perform(enemy, player, enemyAI.Decide());
+            yield return Perform(enemy, player, enemyAI.Decide(), 1f, null);
             if (player.IsDead())
             {
                 Log($"{NameOf(player)} has fallen...");
@@ -79,18 +150,29 @@ public class BattleManager : MonoBehaviour
         }
     }
 
-    private IEnumerator Perform(UnitController actor, UnitController target, BattleAction action)
+    private IEnumerator Perform(UnitController actor, UnitController target, SkillType type, float multiplier, SkillData skill)
     {
-        if (action == BattleAction.Attack)
+        string who = NameOf(actor);
+        bool special = skill != null && skill != attackSkill && skill != defendSkill;
+        string prefix = special ? $"{who} uses {skill.skillName}! " : string.Empty;
+
+        if (type == SkillType.Attack)
         {
-            int damage = actor.AttackTarget(target);
-            Log($"{NameOf(actor)} deals {damage} damage to {NameOf(target)}.");
+            bool targetWasDefending = target.IsDefending;
+            int damage = actor.AttackTarget(target, multiplier);
+            if (targetWasDefending)
+                Log($"{prefix}{who} attacks, but {NameOf(target)} guards! Takes {damage} damage ({target.LastDamageBlocked} blocked).");
+            else
+                Log($"{prefix}{who} deals {damage} damage to {NameOf(target)}.");
         }
         else
         {
             actor.Defend();
-            Log($"{NameOf(actor)} defends.");
+            Log($"{prefix}{who} defends.");
         }
+        // Enemies pass no SkillData, so fall back to the basic skill of that type.
+        var used = skill != null ? skill : (type == SkillType.Attack ? attackSkill : defendSkill);
+        OnActionPerformed?.Invoke(actor, target, used, type);
         yield return new WaitForSeconds(actionDelay);
     }
 
@@ -98,6 +180,12 @@ public class BattleManager : MonoBehaviour
     {
         State = newState;
         OnStateChanged?.Invoke(newState);
+    }
+
+    private void SetAP(int value)
+    {
+        CurrentAP = Mathf.Max(0, value);
+        OnAPChanged?.Invoke(CurrentAP, MaxAP);
     }
 
     private void Log(string message) => OnLog?.Invoke(message);

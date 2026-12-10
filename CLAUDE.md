@@ -28,7 +28,7 @@ Jika file di bawah belum ada, tanyakan ke user sebelum berasumsi.
 **Tujuan pemain:** Exploration (menjelajahi level Duat) dan Outwit (mengakali taktik musuh).
 
 **Aturan inti:**
-- Pemain hanya bisa melakukan 1 aksi per giliran.
+- Pemain mendapat 3 Action Points (AP) per giliran dan boleh memakai beberapa aksi sampai AP habis atau menekan End Turn. Biaya: Attack 1, Defend 1, Skills 2 AP. Keputusan sementara mengikuti Figma (D-108), tim dapat menyesuaikan. Musuh 1 aksi per giliran.
 - Aksi: Attack, Defend, Skills, dan Divine Intervention (serangan pamungkas dari kekuatan Osiris).
 - Resource: HP, jatah aksi (action points), power-up.
 - Setelah mengalahkan musuh / menyelesaikan ruangan, pemain memilih 1 dari beberapa kartu upgrade (dilemma).
@@ -174,3 +174,4 @@ Pembagian tugas awal:
 (isi di akhir setiap sesi: apa yang selesai, apa yang belum, bug yang diketahui. Detail lengkap ada di `docs/CHANGELOG.md`, keputusan di `docs/DECISIONS.md`.)
 
 - 2026-12-10 (sesi 2): Tahap 0 dan Tahap 1 selesai. Aset dirapikan ke `Assets/_Project/`, scene battle bernama `Battle`, state machine `BattleManager`, Attack/Defend, HP bar, AI musuh, menu `MainMenu` -> `Battle`. Diuji menang, kalah, dan Retry di Play Mode. Belum: Pixel Perfect Camera, animasi player, UI Figma, build Windows. Unity: `6000.6.3f1`. Sprite PPU 64 (menyimpang dari spesifikasi di atas, lihat D-102).
+- 2026-12-10 (sesi 3): Tahap 2 selesai. ScriptableObject `PlayerData`, `EnemyData`, `SkillData`, `StatCard`, `LevelData` + 9 aset (angka dari Figma), battle membaca data, sistem AP (3 AP per giliran), pintasan A/S/D/Enter. Branch `tahap-2-data`. Belum: pemilihan kartu (Tahap 3), skill sungguhan, Divine Intervention, background belum memenuhi layar.

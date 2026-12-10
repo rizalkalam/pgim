@@ -27,6 +27,28 @@ public class UnitController : MonoBehaviour
         anim = GetComponent<Animator>();
     }
 
+    // Set stats from data (PlayerData / EnemyData). Safe to call before or after Awake.
+    public void ApplyStats(string displayName, int hp, int damage, int def)
+    {
+        unitName = displayName;
+        maxHP = hp;
+        currentHP = hp;
+        baseDamage = damage;
+        defense = def;
+        OnHPChanged?.Invoke(currentHP, maxHP);
+    }
+
+    // Permanent stat bonus from a card. Extra max HP also heals by the same amount.
+    public void ApplyCard(StatCard card)
+    {
+        if (card == null) return;
+        maxHP += card.bonusMaxHP;
+        currentHP = Mathf.Min(currentHP + card.bonusMaxHP, maxHP);
+        baseDamage += card.bonusDamage;
+        defense += card.bonusDefense;
+        OnHPChanged?.Invoke(currentHP, maxHP);
+    }
+
     // Dipanggil saat giliran unit ini menyerang
     public int AttackTarget(UnitController target, float damageMultiplier = 1f)
     {
@@ -53,6 +75,8 @@ public class UnitController : MonoBehaviour
     {
         int effectiveDefense = isDefending ? defense * 2 : defense;
         int finalDamage = Mathf.Max(1, rawDamage - effectiveDefense);
+        // Damage that only the Defend bonus absorbed (extra defense on top of normal defense).
+        LastDamageBlocked = isDefending ? Mathf.Max(1, rawDamage - defense) - finalDamage : 0;
 
         currentHP -= finalDamage;
         currentHP = Mathf.Clamp(currentHP, 0, maxHP);
@@ -91,6 +115,9 @@ public class UnitController : MonoBehaviour
     }
 
     public bool IsDefending => isDefending;
+
+    // How much damage the last hit lost because this unit was defending (0 if not defending).
+    public int LastDamageBlocked { get; private set; }
 
     public bool IsDead()
     {

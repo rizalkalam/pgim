@@ -32,7 +32,8 @@ Prinsip: di akhir setiap sprint harus ada build yang bisa dimainkan. Merge ke `m
 
 ## Sprint 2: 17-23 Des (Tahap 2 + 3, Data dan roguelike)
 
-- [ ] ScriptableObject: `EnemyData`, `StatCard`, `SkillData`, `LevelData`
+- [x] ScriptableObject: `EnemyData`, `StatCard`, `SkillData`, `LevelData`, `PlayerData` (+ battle membaca data, lihat D-111)
+- [x] Action Points di battle (3 AP per giliran, End Turn, lihat D-108)
 - [ ] Pilih 1 dari 3 kartu acak setelah menang
 - [ ] `RunManager` (HP, kartu, level saat ini)
 - [ ] Urutan ruangan linear

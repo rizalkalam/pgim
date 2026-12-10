@@ -6,8 +6,14 @@ public class EnemyAI : MonoBehaviour
     [Range(0f, 1f)]
     [SerializeField] private float defendChance = 0.25f;
 
-    public BattleAction Decide()
+    // Read the behaviour from data instead of hardcoding it in the scene.
+    public void Configure(EnemyData data)
     {
-        return Random.value < defendChance ? BattleAction.Defend : BattleAction.Attack;
+        if (data != null) defendChance = data.defendChance;
+    }
+
+    public SkillType Decide()
+    {
+        return Random.value < defendChance ? SkillType.Defend : SkillType.Attack;
     }
 }

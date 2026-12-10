@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d71cf64c0fdcc343ab69445fc39a501, type: 3}
+  m_Name: Skill_Special
+  m_EditorClassIdentifier: Assembly-CSharp::SkillData
+  skillName: Skills
+  icon: {fileID: 0}
+  type: 0
+  apCost: 2
+  damageMultiplier: 1.8
+  keyHint: D
+  description: 'PLACEHOLDER: a heavy strike. Real skills are added in a later stage.'
+  effectFrames:
+  - {fileID: -1801310809, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 816513983, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 1381658035, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 1208529829, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: -216264037, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  - {fileID: 1378888876, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
+  impactFrames: []
+  effectOnUser: 0
+  effectScale: 1.1
+  effectFps: 12

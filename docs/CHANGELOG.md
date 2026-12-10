@@ -10,6 +10,32 @@ Format entri:
 
 ---
 
+## 2026-12-10: Sesi 3 (Tahap 2, data ScriptableObject dan Action Points)
+
+- **Selesai:**
+  - PR #1 (Tahap 0 dan 1) di-merge ke `main` (`d8d863c`). Tahap 2 dikerjakan di branch `tahap-2-data`.
+  - ScriptableObject: `PlayerData`, `EnemyData`, `SkillData`, `StatCard`, `LevelData` (`Assets/_Project/Scripts/Data/`), `SkillType` menggantikan `BattleAction`.
+  - 9 aset data di `Assets/_Project/ScriptableObjects/`: player, Restless Mummy, skill Attack/Defend/Skills, kartu Vessel of Life, Fang of Sekhmet, Stone of Geb, dan Level 1 Gerbang Duat. Angka dan teks mengikuti Figma.
+  - `BattleManager` membaca stat dari data (bukan angka di scene) dan menerapkan sistem AP: 3 AP per giliran, aksi berulang, End Turn, giliran berakhir otomatis saat AP 0.
+  - `UnitController.ApplyStats` dan `ApplyCard`. `EnemyAI.Configure(EnemyData)`.
+  - `BattleUI`: tombol dari `SkillData`, teks AP dan 3 gem, hint `[A] 1 AP`, tombol End Turn dan tombol hasil terpisah, nama level dari `LevelData`.
+  - `BattleInput`: pintasan A, S, D, Enter/Space.
+  - Rapikan untuk presentasi: teks Turn kini menghitung giliran player (`BattleManager.TurnNumber`, event `OnTurnChanged`). Background Battle diperbesar (skala 1,3) dan warna kamera disamakan dengan tepi bawah gambar, jadi tidak ada pinggiran biru. Background MainMenu tidak lagi terbalik (flipX dimatikan) dan pas 16:9.
+  - Defend diperbaiki (D-113): efek berdiri di kaki, aura dan tint selama bertahan, efek penahan dan teks "blocked" saat diserang. Diuji: player bertahan, mumi menyerang, damage 2 dari 5 (3 tertahan), aura hilang di giliran berikutnya.
+  - Efek skill dari Figma: sprite sheet diiris 24 frame, `BattleEffects` memutar efek Attack (sabit + ledakan merah), Skills (ledakan emas), Defend (ankh turquoise), lihat D-112. Diuji lewat screenshot Play Mode, efek hilang sendiri setelah selesai.
+  - Diuji di Play Mode: 3x Attack menghabiskan AP lalu giliran musuh otomatis, Skills 2 AP, Skills ditolak saat AP 1, End Turn dini, AP terisi lagi, kartu Vitality (Max HP 120 menjadi 140), menang (VICTORY dan tombol Main Menu). Konsol 0 error dan 0 warning. Screenshot Game view dicek: layout terbaca.
+- **File:** `Assets/_Project/Scripts/Data/*`, `Assets/_Project/Scripts/Battle/*`, `Assets/_Project/ScriptableObjects/**`, `Assets/_Project/Scenes/Battle.unity`, `docs/*`, `CLAUDE.md`.
+- **Belum / lanjut:**
+  - Kartu belum bisa dipilih pemain (Tahap 3: pilih 1 dari 3 kartu, `RunManager`).
+  - Skills hanya placeholder (D-110). Divine Intervention belum ada.
+  - Tombol "Setting" belum berfungsi.
+  - Pertarungan sangat mudah dengan angka Figma (D-109). Uji kalah dan Retry hanya diuji di sesi 2, belum diulang dengan sistem AP.
+  - Perubahan Tahap 2 belum di-commit.
+- **Bug diketahui:**
+  - `Unity_RunCommand` kadang gagal "Unity not detected" selama beberapa menit setelah script dikompilasi (koneksi MCP putus saat domain reload). Cukup tunggu lalu ulangi.
+
+---
+
 ## 2026-12-10: Sesi 2 (Tahap 0 dan Tahap 1, battle prototype)
 
 - **Selesai:**
