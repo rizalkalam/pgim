@@ -75,6 +75,8 @@ public class UnitController : MonoBehaviour
     {
         int effectiveDefense = isDefending ? defense * 2 : defense;
         int finalDamage = Mathf.Max(1, rawDamage - effectiveDefense);
+        // Damage that only the Defend bonus absorbed (extra defense on top of normal defense).
+        LastDamageBlocked = isDefending ? Mathf.Max(1, rawDamage - defense) - finalDamage : 0;
 
         currentHP -= finalDamage;
         currentHP = Mathf.Clamp(currentHP, 0, maxHP);
@@ -113,6 +115,9 @@ public class UnitController : MonoBehaviour
     }
 
     public bool IsDefending => isDefending;
+
+    // How much damage the last hit lost because this unit was defending (0 if not defending).
+    public int LastDamageBlocked { get; private set; }
 
     public bool IsDead()
     {

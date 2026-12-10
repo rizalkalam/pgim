@@ -26,6 +26,10 @@ public class SkillData : ScriptableObject
     public Sprite[] impactFrames;
     [Tooltip("True: effect appears on the user (e.g. Defend). False: on the target.")]
     public bool effectOnUser;
+    [Tooltip("True: effect rises from the unit's feet and is sized to its height (e.g. Defend). False: centered on the unit.")]
+    public bool anchorToFeet;
+    [Tooltip("True: a looping aura and tint stay on the user while this Defend is active.")]
+    public bool lingerWhileActive;
     [Min(0.1f)] public float effectScale = 1f;
     [Min(1f)] public float effectFps = 14f;
 }

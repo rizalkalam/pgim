@@ -28,5 +28,7 @@ MonoBehaviour:
   - {fileID: 1929164761, guid: 8f6892fa2defa434aacf2c649f272599, type: 3}
   impactFrames: []
   effectOnUser: 1
-  effectScale: 1.1
+  anchorToFeet: 1
+  lingerWhileActive: 1
+  effectScale: 1
   effectFps: 12

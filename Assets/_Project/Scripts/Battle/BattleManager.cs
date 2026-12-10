@@ -158,8 +158,12 @@ public class BattleManager : MonoBehaviour
 
         if (type == SkillType.Attack)
         {
+            bool targetWasDefending = target.IsDefending;
             int damage = actor.AttackTarget(target, multiplier);
-            Log($"{prefix}{who} deals {damage} damage to {NameOf(target)}.");
+            if (targetWasDefending)
+                Log($"{prefix}{who} attacks, but {NameOf(target)} guards! Takes {damage} damage ({target.LastDamageBlocked} blocked).");
+            else
+                Log($"{prefix}{who} deals {damage} damage to {NameOf(target)}.");
         }
         else
         {

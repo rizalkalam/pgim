@@ -80,6 +80,9 @@ Format: ID, tanggal, status (Diputuskan / Terbuka), konteks, keputusan, alasan.
 - **Keputusan:** efek skill memakai sprite sheet dari Figma (node `74:608`, 6 frame x 4 baris, sel 416x416, PPU 160) di `Assets/_Project/Art/Effects/battle_effects.png`. Baris 1 sabit turquoise = Attack, baris 2 ledakan merah = impact Attack, baris 3 ledakan emas = Skills, baris 4 percikan ankh = Defend (muncul di pemakai).
 - **Desain kode:** `BattleManager.OnActionPerformed` memberi tahu `BattleEffects` (presentasi) yang memutar frame dari `SkillData` (`effectFrames`, `impactFrames`, `effectOnUser`, `effectScale`, `effectFps`). Mengganti efek cukup mengisi field di aset skill, tanpa ubah kode. Musuh memakai efek skill dasar Attack/Defend.
 
+### D-113: 2026-12-10 | Diputuskan
+- **Keputusan:** Defend dibuat terlihat. Efek ankh berdiri dari kaki player setinggi karakter (`anchorToFeet`), lalu aura tipis dan tint turquoise bertahan selama bertahan aktif (`lingerWhileActive`, hilang di giliran berikutnya). Saat unit yang bertahan diserang, ledakan merah diganti percikan penahan dan log menulis "guards! Takes X damage (Y blocked)". Angka Defend tetap defense x2 (D-108).
+
 ### Keputusan dari CLAUDE.md (sudah ada sebelum sesi ini)
 - Unity 2D (URP), C#, view side-view, pixel art, PPU 32, Point filter, Pixel Perfect Camera.
 - Data berupa ScriptableObject. Battle memakai state machine. `RunManager` singleton. Logika dipisah dari tampilan.
