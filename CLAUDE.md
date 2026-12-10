@@ -1,4 +1,4 @@
-# Project: [NAMA GAME (Belum ada - Masih dalam diskusi)] (Kelompok 06)
+# Project: Anubis Ascendant (Kelompok 06)
 
 Game 2D pixel-art, single-player, turn-based roguelike action-adventure bertema mitologi Mesir kuno.
 Pemain adalah jiwa manusia yang tiba di Duat (alam kematian). Anubis mengkudeta Osiris; pemain diberi
@@ -175,3 +175,4 @@ Pembagian tugas awal:
 
 - 2026-12-10 (sesi 2): Tahap 0 dan Tahap 1 selesai. Aset dirapikan ke `Assets/_Project/`, scene battle bernama `Battle`, state machine `BattleManager`, Attack/Defend, HP bar, AI musuh, menu `MainMenu` -> `Battle`. Diuji menang, kalah, dan Retry di Play Mode. Belum: Pixel Perfect Camera, animasi player, UI Figma, build Windows. Unity: `6000.6.3f1`. Sprite PPU 64 (menyimpang dari spesifikasi di atas, lihat D-102).
 - 2026-12-10 (sesi 3): Tahap 2 selesai. ScriptableObject `PlayerData`, `EnemyData`, `SkillData`, `StatCard`, `LevelData` + 9 aset (angka dari Figma), battle membaca data, sistem AP (3 AP per giliran), pintasan A/S/D/Enter. Branch `tahap-2-data`. Belum: pemilihan kartu (Tahap 3), skill sungguhan, Divine Intervention, background belum memenuhi layar.
+- 2026-12-10 (sesi 4): Audio + UI MainMenu. `AudioManager` singleton (bgmSource, sfxSource, defendSfxSource), SFX battle (attack.mp3, defend.mp3 crop 1.8s, skill.mp3), defend SFX fade-out sesuai durasi animasi, stop semua SFX saat battle selesai. BGM menu `bg_menuu.mp3`. Nama game sementara "Anubis Ascendant" (ProjectSettings + CLAUDE.md). MainMenu: `TitleText` "ANUBIS ASCENDANT" font Press Start 2P (menggantikan sprite "Game Names"), BGM menu, `defend_original_18s.mp3` jangan di-commit. Belum: tampilan button belum rapi, font belum di-assign manual via Inspector jika .meta diabaikan Unity, Tahap 3 roguelike belum dimulai.

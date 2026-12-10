@@ -1,0 +1,21 @@
+fileFormatVersion: 2
+guid: dc674b63af7a45578f5d69cb484751d2
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  mipmaps: 0
+  smoothing: 1
+  includeFontData: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  fontTextureCase: -2
+  forceTextureCase: 0
+  characterSpacing: 0
+  characterPadding: 1
+  renderMode: 4
+  customCharacters:
+  fontRenderingMode: 0
+  ascentCalculationMode: -1
+  userData:
+  assetBundleName:
+  assetBundleVariant:

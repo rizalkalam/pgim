@@ -24,13 +24,35 @@ public class BattleEffects : MonoBehaviour
 
     private void OnEnable()
     {
-        if (battle != null) battle.OnActionPerformed += HandleAction;
+        if (battle != null)
+        {
+            battle.OnActionPerformed += HandleAction;
+            battle.OnStateChanged += HandleStateChanged;
+        }
     }
 
     private void OnDisable()
     {
-        if (battle != null) battle.OnActionPerformed -= HandleAction;
+        if (battle != null)
+        {
+            battle.OnActionPerformed -= HandleAction;
+            battle.OnStateChanged -= HandleStateChanged;
+        }
     }
+
+    private void HandleStateChanged(BattleState state)
+    {
+        if (state != BattleState.Won && state != BattleState.Lost) return;
+        StopCoroutines();
+        var am = AudioManager.instance;
+        if (am != null)
+        {
+            am.StopDefendSFX();
+            am.sfxSource.Stop();
+        }
+    }
+
+    private void StopCoroutines() => StopAllCoroutines();
 
     private void Update()
     {
@@ -53,6 +75,8 @@ public class BattleEffects : MonoBehaviour
         var subject = skill.effectOnUser ? actor : target;
         if (subject == null) return;
 
+        PlayActionSFX(skill, type, actor);
+
         // Mirror when the enemy is the actor so slashes sweep toward the player.
         bool flip = actor == battle.Enemy;
         Play(skill.effectFrames, subject, skill, flip, 0f);
@@ -61,10 +85,42 @@ public class BattleEffects : MonoBehaviour
         var guardSkill = battle.DefendSkill;
         bool blocked = type == SkillType.Attack && target != null && target.IsDefending
                        && guardSkill != null && guardSkill.effectFrames != null && guardSkill.effectFrames.Length > 0;
-        if (blocked) Play(guardSkill.effectFrames, target, guardSkill, false, impactDelay);
+        if (blocked)
+        {
+            Play(guardSkill.effectFrames, target, guardSkill, false, impactDelay);
+            var amBlock = AudioManager.instance;
+            if (amBlock != null) StartCoroutine(PlaySFXDelayed(amBlock.defendShieldSFX, impactDelay));
+        }
         else Play(skill.impactFrames, subject, skill, flip, impactDelay);
 
         if (skill.lingerWhileActive && type == SkillType.Defend) StartGuard(actor, skill);
+    }
+
+    private void PlayActionSFX(SkillData skill, SkillType type, UnitController actor)
+    {
+        var am = AudioManager.instance;
+        if (am == null) return;
+
+        bool isSpecial = skill != battle.AttackSkill && skill != battle.DefendSkill;
+        if (isSpecial)
+            am.PlaySFX(am.osirisSkillSFX);
+        else if (type == SkillType.Attack)
+            am.PlaySFX(am.swordSlashSFX);
+        else
+        {
+            float dur = skill.effectFrames != null && skill.effectFrames.Length > 0 && skill.effectFps > 0f
+                ? skill.effectFrames.Length / skill.effectFps
+                : 1f;
+            am.PlayDefendSFX(am.defendShieldSFX, dur);
+        }
+    }
+
+    private IEnumerator PlaySFXDelayed(AudioClip clip, float delay)
+    {
+        if (clip == null) yield break;
+        yield return new WaitForSeconds(delay);
+        var am = AudioManager.instance;
+        if (am != null) am.PlaySFX(clip);
     }
 
     private void Play(Sprite[] frames, UnitController subject, SkillData skill, bool flip, float delay)
@@ -155,5 +211,7 @@ public class BattleEffects : MonoBehaviour
         if (guard.aura != null) Destroy(guard.aura);
         if (guard.unitRenderer != null) guard.unitRenderer.color = Color.white;
         guards.Remove(unit);
+        var am = AudioManager.instance;
+        if (am != null) am.StopDefendSFX();
     }
 }
