@@ -12,7 +12,7 @@ Format: ID, tanggal, status (Diputuskan / Terbuka), konteks, keputusan, alasan.
 | ID | Pertanyaan | Catatan |
 |---|---|---|
 | D-001 | Nama game | Masih `[NAMA GAME]` di GDD dan Figma |
-| D-002 | Versi Unity final (2022.3 LTS atau Unity 6 LTS) | Bisa dibaca dari `ProjectSettings/ProjectVersion.txt` |
+| D-002 | ~~Versi Unity final~~ | Terjawab: `6000.6.3f1` (Unity 6), lihat ROADMAP. Tutup |
 | D-003 | Pembagian level final | 5 level di CLAUDE.md hanya usulan |
 | D-004 | Aturan kampus/dosen soal penggunaan AI untuk aset | Wajib dicek dan didokumentasikan jika diwajibkan |
 | D-005 | Input tambahan dari desain Figma: ENTER (konfirmasi), ESC (pause/kembali), F (yield run) | CLAUDE.md hanya menyebut W/A/S/D dan klik kiri |
@@ -30,6 +30,34 @@ Format: ID, tanggal, status (Diputuskan / Terbuka), konteks, keputusan, alasan.
 - **Konteks:** sumber desain UI.
 - **Keputusan:** layar bernomor 01-10 (1920x1080) di file Figma `GAGA-GAMING` adalah acuan UI. Wireframe `Desktop - 1..5` (1440x1024) diabaikan. Hasil bacaan ada di `docs/UI_SPEC.md`.
 - **Alasan:** layar bernomor sesuai resolusi dan alur layar di CLAUDE.md.
+
+### D-102: 2026-12-10 | Diputuskan
+- **Konteks:** CLAUDE.md menyebut sprite sel 64x64 dengan PPU 32, tetapi aset yang ada berupa sheet 2048x2048 (grid 4x4, sel 512 px) dengan PPU 64.
+- **Keputusan:** aset sekarang dipertahankan (PPU 64, Point filter, tanpa kompresi). Karakter di scene diskalakan 0,15. Spesifikasi di CLAUDE.md belum diubah, hanya dicatat di sini.
+- **Alasan:** tidak perlu menggambar ulang aset, sprint 1 tidak mundur.
+
+### D-103: 2026-12-10 | Diputuskan (ditunda)
+- **Konteks:** Pixel Perfect Camera ada di rencana Tahap 0.
+- **Keputusan:** belum dipasang. Sprite berukuran besar yang diperkecil lewat scale, bukan grid pixel sejati. Komponen itu akan mengubah ortho size kamera dan merusak framing scene.
+- **Alasan:** pasang kembali setelah ukuran sprite/kamera diputuskan (Tahap 5, atau saat sprite dibuat ulang).
+
+### D-104: 2026-12-10 | Diputuskan
+- **Konteks:** UI scene lama memakai `Text` legacy dan Canvas `ConstantPixelSize` 800x600.
+- **Keputusan:** Tahap 1 tetap memakai `Text` legacy (menghindari dialog impor TMP Essentials). Canvas diubah ke Scale With Screen Size, referensi 778x437,5, match 0,5, agar layout lama tetap utuh di layar 16:9. Migrasi ke TextMeshPro dan layout Figma 1920x1080 dilakukan di Tahap 5.
+- **Alasan:** prototipe cepat tanpa merombak UI.
+
+### D-105: 2026-12-10 | Diputuskan
+- **Konteks:** scene battle bernama `SampleScene`.
+- **Keputusan:** diganti `Battle` (`Assets/_Project/Scenes/Battle.unity`). Urutan build: `MainMenu` (0), `Battle` (1).
+- **Alasan:** nama sesuai fungsi, atas permintaan tim.
+
+### D-106: 2026-12-10 | Diputuskan
+- **Konteks:** CLAUDE.md memakai bool `Dead` untuk animasi, kode `UnitController` memakai trigger `Death`.
+- **Keputusan:** ikuti kode yang ada: trigger `Attack`, `Hit`, `Death`. Pemicu yang tidak ada di Animator dilewati tanpa warning (player belum punya klip attack/hit/death).
+
+### D-107: 2026-12-10 | Diputuskan (angka sementara)
+- **Konteks:** angka battle prototipe.
+- **Keputusan:** player 70 HP, damage 16, DEF 3. Mumi 64 HP, damage 20, DEF 2. Defend menggandakan DEF sampai giliran berikutnya. Mumi bertahan dengan peluang 25 persen. Semua dapat diubah di Inspector dan perlu playtest.
 
 ### Keputusan dari CLAUDE.md (sudah ada sebelum sesi ini)
 - Unity 2D (URP), C#, view side-view, pixel art, PPU 32, Point filter, Pixel Perfect Camera.

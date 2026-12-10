@@ -171,4 +171,6 @@ Pembagian tugas awal:
 
 ## Catatan sesi
 
-(isi di akhir setiap sesi: apa yang selesai, apa yang belum, bug yang diketahui)
+(isi di akhir setiap sesi: apa yang selesai, apa yang belum, bug yang diketahui. Detail lengkap ada di `docs/CHANGELOG.md`, keputusan di `docs/DECISIONS.md`.)
+
+- 2026-12-10 (sesi 2): Tahap 0 dan Tahap 1 selesai. Aset dirapikan ke `Assets/_Project/`, scene battle bernama `Battle`, state machine `BattleManager`, Attack/Defend, HP bar, AI musuh, menu `MainMenu` -> `Battle`. Diuji menang, kalah, dan Retry di Play Mode. Belum: Pixel Perfect Camera, animasi player, UI Figma, build Windows. Unity: `6000.6.3f1`. Sprite PPU 64 (menyimpang dari spesifikasi di atas, lihat D-102).

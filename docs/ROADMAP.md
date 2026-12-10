@@ -16,15 +16,17 @@ Prinsip: di akhir setiap sprint harus ada build yang bisa dimainkan. Merge ke `m
 
 ## Sprint 1: 10-16 Des (Tahap 0 + 1, Battle prototype)
 
-- [ ] Putuskan versi Unity final (6000.6.3f1) dan nama game sementara
-- [ ] Rapikan struktur ke `Assets/_Project/` (Art, Audio, Prefabs, Scenes, Scripts, ScriptableObjects, UI)
-- [ ] Hapus sisa template (`Cat.cs`, aset kucing yang tidak dipakai)
-- [ ] Pengaturan sprite: Point filter, Compression None, PPU 32; Pixel Perfect Camera
-- [ ] Scene Battle: 1 player + 1 mumi (placeholder boleh)
-- [ ] Turn state machine: Start -> PlayerTurn -> EnemyTurn -> Won / Lost
-- [ ] Tombol Attack / Defend (aktif hanya saat PlayerTurn)
-- [ ] Damage + HP bar, AI musuh sederhana
-- [ ] Menu minimal: Title -> Start -> Battle
+- [x] Versi Unity final: 6000.6.3f1
+- [ ] Nama game sementara
+- [x] Rapikan struktur ke `Assets/_Project/` (Art, Audio, Prefabs, Scenes, Scripts, ScriptableObjects, UI)
+- [x] Hapus sisa template (`Cat.cs`, aset kucing yang tidak dipakai)
+- [x] Pengaturan sprite: Point filter, Compression None, PPU 64 (aset sekarang, lihat D-102)
+- [ ] Pixel Perfect Camera (ditunda, lihat D-103)
+- [x] Scene Battle: 1 player + 1 mumi (scene `Battle`, sebelumnya `SampleScene`)
+- [x] Turn state machine: Start -> PlayerTurn -> EnemyTurn -> Won / Lost
+- [x] Tombol Attack / Defend (aktif hanya saat PlayerTurn)
+- [x] Damage + HP bar, AI musuh sederhana
+- [x] Menu minimal: MainMenu -> Start -> Battle
 
 **Build target:** satu pertarungan player vs mumi bisa dimenangkan dan dikalahkan.
 
