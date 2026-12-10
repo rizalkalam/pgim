@@ -27,6 +27,28 @@ public class UnitController : MonoBehaviour
         anim = GetComponent<Animator>();
     }
 
+    // Set stats from data (PlayerData / EnemyData). Safe to call before or after Awake.
+    public void ApplyStats(string displayName, int hp, int damage, int def)
+    {
+        unitName = displayName;
+        maxHP = hp;
+        currentHP = hp;
+        baseDamage = damage;
+        defense = def;
+        OnHPChanged?.Invoke(currentHP, maxHP);
+    }
+
+    // Permanent stat bonus from a card. Extra max HP also heals by the same amount.
+    public void ApplyCard(StatCard card)
+    {
+        if (card == null) return;
+        maxHP += card.bonusMaxHP;
+        currentHP = Mathf.Min(currentHP + card.bonusMaxHP, maxHP);
+        baseDamage += card.bonusDamage;
+        defense += card.bonusDefense;
+        OnHPChanged?.Invoke(currentHP, maxHP);
+    }
+
     // Dipanggil saat giliran unit ini menyerang
     public int AttackTarget(UnitController target, float damageMultiplier = 1f)
     {

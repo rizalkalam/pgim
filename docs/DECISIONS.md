@@ -59,6 +59,23 @@ Format: ID, tanggal, status (Diputuskan / Terbuka), konteks, keputusan, alasan.
 - **Konteks:** angka battle prototipe.
 - **Keputusan:** player 70 HP, damage 16, DEF 3. Mumi 64 HP, damage 20, DEF 2. Defend menggandakan DEF sampai giliran berikutnya. Mumi bertahan dengan peluang 25 persen. Semua dapat diubah di Inspector dan perlu playtest.
 
+### D-108: 2026-12-10 | Diputuskan (sementara, untuk presentasi 11 Des)
+- **Konteks:** Figma menampilkan Action Points (AP 3/3; Attack 1, Defend 1, Skills 2 AP), sedangkan CLAUDE.md menulis "1 aksi per giliran".
+- **Keputusan:** AP diterapkan sekarang. Player mendapat 3 AP per giliran, boleh memakai beberapa aksi sampai AP habis (giliran berakhir otomatis) atau menekan End Turn. Musuh tetap 1 aksi per giliran. Aturan inti di CLAUDE.md diperbarui.
+- **Alasan:** presentasi besok perlu demo yang sama dengan desain Figma. Tim bisa mengubah angka AP lewat `PlayerData`/`SkillData` tanpa mengubah kode.
+- **Tindak lanjut:** tim memutuskan setelah presentasi apakah AP dipertahankan.
+
+### D-109: 2026-12-10 | Diputuskan (angka sementara)
+- **Keputusan:** stat mengikuti Figma. Mumi 64 HP, 8 DMG, 2 DEF (Archive). Player 120 HP (HUD Battle). Damage 14 dan DEF 3 player tidak ada di Figma, dipilih sementara. Menggantikan D-107.
+- **Dampak:** pertarungan jadi mudah (mumi hanya 5 damage per serangan, 3 jika player bertahan), kalah hampir mustahil. Balance menyusul saat playtest.
+
+### D-110: 2026-12-10 | Diputuskan (placeholder)
+- **Keputusan:** tombol Skills (2 AP, `[D]`) memakai satu skill placeholder: serangan x1,8. Nama aset `Skill_Special`, nama di UI "Skills" mengikuti Figma. Skill sungguhan dan Divine Intervention `[W]` dikerjakan di Tahap 4.
+
+### D-111: 2026-12-10 | Diputuskan
+- **Keputusan:** data game berupa ScriptableObject di `Assets/_Project/ScriptableObjects/` (`PlayerData`, `EnemyData`, `SkillData`, `StatCard`, `LevelData`). Enum `BattleAction` diganti `SkillType` (Attack, Defend). Nama dan bonus kartu mengikuti Figma: Vessel of Life +20 Max HP, Fang of Sekhmet +3 Damage, Stone of Geb +2 Defense. Kartu belum dipilih pemain (Tahap 3), `BattleManager.startingCards` dipakai untuk uji.
+- **Input:** `BattleInput` memakai Input System: A = Attack, S = Defend, D = Skills, Enter atau Space = End Turn. Ini menjawab sebagian D-005 (ENTER dipakai; ESC dan F belum).
+
 ### Keputusan dari CLAUDE.md (sudah ada sebelum sesi ini)
 - Unity 2D (URP), C#, view side-view, pixel art, PPU 32, Point filter, Pixel Perfect Camera.
 - Data berupa ScriptableObject. Battle memakai state machine. `RunManager` singleton. Logika dipisah dari tampilan.
