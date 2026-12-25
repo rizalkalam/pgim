@@ -355,7 +355,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 129580100}
   m_OnClick:
     m_PersistentCalls:
@@ -398,6 +398,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 129580097}
   m_CullTransparentMesh: 1
+--- !u!1 &150086832
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 150086834}
+  - component: {fileID: 150086833}
+  m_Layer: 0
+  m_Name: LobbyNavigator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &150086833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 150086832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f487c423e29f30347976684e5ef4ee1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LobbyNavigator
+  missionScene: LobbyMission
+  prepareScene: LobbyPrepare
+  battleScene: Battle
+  menuScene: MainMenu
+--- !u!4 &150086834
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 150086832}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &291060687
 GameObject:
   m_ObjectHideFlags: 0
@@ -554,7 +602,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 627068402}
   m_OnClick:
     m_PersistentCalls:
@@ -679,7 +727,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 631391139}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 150086833}
+        m_TargetAssemblyTypeName: LobbyNavigator, Assembly-CSharp
+        m_MethodName: StartJourney
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &631391139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -795,7 +855,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 647088870}
   m_OnClick:
     m_PersistentCalls:
@@ -1490,7 +1550,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1094300457}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 150086833}
+        m_TargetAssemblyTypeName: LobbyNavigator, Assembly-CSharp
+        m_MethodName: GoToMission
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1094300457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1739,6 +1811,7 @@ GameObject:
   - component: {fileID: 1422426680}
   - component: {fileID: 1422426682}
   - component: {fileID: 1422426681}
+  - component: {fileID: 1422426683}
   m_Layer: 5
   m_Name: SoulHaveT
   m_TagString: Untagged
@@ -1807,6 +1880,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1422426679}
   m_CullTransparentMesh: 1
+--- !u!114 &1422426683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422426679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a8a4de2ca2e04e48a43f548f36347f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoulCounterUI
 --- !u!1 &1434610661
 GameObject:
   m_ObjectHideFlags: 0
@@ -2371,7 +2456,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1709072310}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 150086833}
+        m_TargetAssemblyTypeName: LobbyNavigator, Assembly-CSharp
+        m_MethodName: GoToPrepare
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1709072310
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2624,7 +2721,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 2060298218}
   m_OnClick:
     m_PersistentCalls:
@@ -2757,3 +2854,4 @@ SceneRoots:
   - {fileID: 900337246}
   - {fileID: 1575253427}
   - {fileID: 848601956}
+  - {fileID: 150086834}
