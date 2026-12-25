@@ -14,7 +14,9 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private EnemyAI enemyAI;
 
     [Header("Data")]
+    [Tooltip("Fallback level when no level was chosen on the map (e.g. when testing the Battle scene alone).")]
     [SerializeField] private LevelData level;
+    [SerializeField] private SpriteRenderer backgroundRenderer;
     [SerializeField] private PlayerData playerData;
     [SerializeField] private SkillData attackSkill;
     [SerializeField] private SkillData defendSkill;
@@ -58,6 +60,11 @@ public class BattleManager : MonoBehaviour
 
     void Awake()
     {
+        // The level chosen on the map wins over the scene default.
+        if (RunManager.Instance != null && RunManager.Instance.CurrentLevel != null)
+            level = RunManager.Instance.CurrentLevel;
+        ApplyBackground();
+
         // Stats come from data, not from values typed into the scene.
         if (playerData != null)
             player.ApplyStats(playerData.displayName, playerData.maxHP, playerData.baseDamage, playerData.defense);
@@ -72,6 +79,18 @@ public class BattleManager : MonoBehaviour
             enemy.ApplyStats(e.displayName, e.maxHP, e.baseDamage, e.defense);
             enemyAI.Configure(e);
         }
+    }
+
+    // Swaps the background sprite and rescales it so it covers the same world width as the scene's original.
+    private void ApplyBackground()
+    {
+        if (backgroundRenderer == null || level == null || level.background == null) return;
+        var old = backgroundRenderer.sprite;
+        if (old == null || old == level.background) return;
+        float worldWidth = old.bounds.size.x * backgroundRenderer.transform.localScale.x;
+        float scale = worldWidth / level.background.bounds.size.x;
+        backgroundRenderer.sprite = level.background;
+        backgroundRenderer.transform.localScale = new Vector3(scale, scale, 1f);
     }
 
     void Start()
@@ -134,6 +153,7 @@ public class BattleManager : MonoBehaviour
                     if (RunManager.Instance != null)
                     {
                         RunManager.Instance.AddSouls(RunManager.WinReward);
+                        RunManager.Instance.CompleteCurrentLevel();
                         Log($"+{RunManager.WinReward} Souls");
                     }
                     SetState(BattleState.Won);

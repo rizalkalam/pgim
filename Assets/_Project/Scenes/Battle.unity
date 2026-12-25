@@ -2884,7 +2884,7 @@ MonoBehaviour:
   apOffColor: {r: 0.22745098, g: 0.22745098, b: 0.2901961, a: 1}
   resultButton: {fileID: 930714370}
   resultButtonLabel: {fileID: 998224129}
-  menuSceneName: MainMenu
+  victorySceneName: LobbyMission
   playerHpFill: {fileID: 1224352598}
   playerHpText: {fileID: 1173636499}
   enemyHpFill: {fileID: 759754534}
@@ -3779,6 +3779,7 @@ MonoBehaviour:
   enemy: {fileID: 599867798}
   enemyAI: {fileID: 599867797}
   level: {fileID: 11400000, guid: 5e1658c16bf791c46bb10762902adbb0, type: 2}
+  backgroundRenderer: {fileID: 1370628568}
   playerData: {fileID: 11400000, guid: 970e19adaeeb24a48a16f8db9f3dab41, type: 2}
   attackSkill: {fileID: 11400000, guid: a5adeeda22920524cbd2e51887f81af1, type: 2}
   defendSkill: {fileID: 11400000, guid: f5598aaff84e4e44ba9dd27596126261, type: 2}
