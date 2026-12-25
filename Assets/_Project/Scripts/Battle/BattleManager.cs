@@ -62,6 +62,9 @@ public class BattleManager : MonoBehaviour
         if (playerData != null)
             player.ApplyStats(playerData.displayName, playerData.maxHP, playerData.baseDamage, playerData.defense);
         foreach (var card in startingCards) player.ApplyCard(card);
+        // Upgrades bought in the lobby
+        if (RunManager.Instance != null)
+            foreach (var card in RunManager.Instance.OwnedCards) player.ApplyCard(card);
 
         if (level != null && level.enemy != null)
         {
@@ -128,6 +131,11 @@ public class BattleManager : MonoBehaviour
                 if (enemy.IsDead())
                 {
                     Log($"{NameOf(enemy)} is defeated!");
+                    if (RunManager.Instance != null)
+                    {
+                        RunManager.Instance.AddSouls(RunManager.WinReward);
+                        Log($"+{RunManager.WinReward} Souls");
+                    }
                     SetState(BattleState.Won);
                     yield break;
                 }

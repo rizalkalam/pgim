@@ -10,4 +10,6 @@ public class StatCard : ScriptableObject
     public int bonusMaxHP;
     public int bonusDamage;
     public int bonusDefense;
+    [Tooltip("Souls needed to buy this card in the lobby.")]
+    public int soulCost = 300;
 }

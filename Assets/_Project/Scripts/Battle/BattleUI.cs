@@ -23,10 +23,10 @@ public class BattleUI : MonoBehaviour
     [SerializeField] private Color apOnColor = new Color32(0xE8, 0x86, 0x2E, 0xFF);
     [SerializeField] private Color apOffColor = new Color32(0x3A, 0x3A, 0x4A, 0xFF);
 
-    [Header("Result button (Retry / Main Menu)")]
+    [Header("Result button (Retry / Continue)")]
     [SerializeField] private Button resultButton;
     [SerializeField] private Text resultButtonLabel;
-    [SerializeField] private string menuSceneName = "MainMenu";
+    [SerializeField] private string victorySceneName = "LobbyMission";
 
     [Header("HP bars")]
     [SerializeField] private Image playerHpFill;
@@ -114,7 +114,7 @@ public class BattleUI : MonoBehaviour
             case BattleState.Start: turnLabel.text = "BATTLE START"; break;
             case BattleState.PlayerTurn: turnLabel.text = "YOUR TURN"; break;
             case BattleState.EnemyTurn: turnLabel.text = "ENEMY TURN"; break;
-            case BattleState.Won: ShowResult("VICTORY", "Main Menu"); break;
+            case BattleState.Won: ShowResult("VICTORY", "Continue"); break;
             case BattleState.Lost: ShowResult("DEFEAT", "Retry"); break;
         }
         RefreshButtons();
@@ -150,7 +150,7 @@ public class BattleUI : MonoBehaviour
     private void OnResultClicked()
     {
         if (battle.State == BattleState.Won)
-            SceneManager.LoadScene(menuSceneName);
+            SceneManager.LoadScene(victorySceneName);
         else
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }

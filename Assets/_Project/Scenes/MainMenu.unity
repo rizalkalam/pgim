@@ -769,7 +769,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17db1d0fe5e7d5f41a940d930a475269, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TitleMenu
-  battleSceneName: Battle
+  battleSceneName: LobbyMission
 --- !u!1 &1266395621
 GameObject:
   m_ObjectHideFlags: 0
